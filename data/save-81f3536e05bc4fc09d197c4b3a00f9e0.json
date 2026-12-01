@@ -1,0 +1,22 @@
+{
+  "PetName": "Mochi",
+  "Hunger": 0,
+  "Happiness": 58,
+  "Energy": 20,
+  "Hygiene": 60,
+  "Health": 87,
+  "Coins": 175,
+  "Day": 3,
+  "DayElapsedSeconds": 167,
+  "XP": 10,
+  "Level": 1,
+  "Journeys": 0,
+  "OwnedItems": [
+    "default"
+  ],
+  "EquippedItems": [],
+  "HighScores": {},
+  "LastLogin": "2026-12-01T12:45:18.419Z",
+  "LastDailyClaim": "0001-01-01T00:00:00",
+  "SavedAt": "2026-12-01T12:45:18.4257945Z"
+}
