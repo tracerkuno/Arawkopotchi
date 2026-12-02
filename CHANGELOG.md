@@ -1,4 +1,16 @@
-# What was fixed and improved
+# What changed in v3
+
+## New: home screen, named pets, endless streak, food economy
+- **Home screen**: NEW GAME / LOAD GAME. Load continues the previous pet; New Game starts from zero (stats, coins, level, day 1, no accessories, no high scores) and asks for a name. Starting over while a pet exists asks for confirmation first. The game stays paused on the home screen. A MENU button in the header takes you back.
+- **Pet names**: you choose the name (max 14 characters, tidied, HTML stripped). Every message, hint and heading uses it. The server still limits names to 20 characters.
+- **Endless days**: the 7-day limit is gone (client and server). A bonus of 100 coins is paid every 7th day; the old "journey" award became Week One / Monthly Friend / Hundred Days.
+- **Death**: if health reaches zero the pet dies. Warnings start below 35% health, low stats turn red, and starvation (hunger 0) hurts faster. Dead pets are saved as dead and cannot be loaded; the home screen shows a memorial and your longest streak. Pets cannot die while the game is closed (away time never takes stats below 25%).
+- **Food costs coins**: 10 starter foods, a pantry counter in the header, `x3`-style counts in the tray, and a BUY tab with prices (3-15 coins). Feeding uses one item; a full pet refuses and the food is NOT used up; a missed drop does not use it up either. Saves from before the food shop get the starter pack. A safety net (an apple from a neighbour) keeps a broke, hungry player from getting stuck.
+
+## Server (C#)
+- Save model: `Alive`, `FoodInventory` (null on old saves), day limit raised from 7 to 100000, `Journeys` removed. Pantry entries are validated and capped at 99 each.
+
+# Earlier: bug fixes and improvements (v2)
 
 ## The extra mouth when feeding
 `mochi-mouth-frames.png` was a fully opaque image (white/checkerboard background included) with a *second* mouth painted under the real one. Whenever food came near Mochi the game swapped to it, so a box with a different-looking face popped up. It is gone. Feeding frames are now built from the normal transparent sprite (`js/sprites.js`) with one mouth. Food also now flies to Mochi's real mouth (it used to aim ~20px too high).

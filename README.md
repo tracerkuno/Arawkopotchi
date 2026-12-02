@@ -19,14 +19,17 @@ dotnet run
 
 ## Main features
 
-- Responsive layout for phones and desktop, installable as a Progressive Web App with an offline app shell.
-- Mochi the cat with idle, walk, jump, sleep and happy animations. Accessories (crown, glasses, bow, scarf, cape, bell) follow Mochi's head as it bobs.
-- Feeding: drag a snack onto Mochi's mouth (or press Enter on a snack). Mochi opens wide, chews in time with the chomp sounds, then smiles. There is exactly one mouth - it is part of the character sprite, not an overlay.
+- **Home screen** with NEW GAME and LOAD GAME. LOAD GAME continues your last pet (it shows its name, day and level); NEW GAME starts from zero and asks you to name your pet. If a pet already exists, NEW GAME asks before erasing it.
+- **You name your pet.** Up to 14 characters; the name is used everywhere in the game.
+- **An endless day streak.** Every day lasts 7 real minutes and the counter never stops while your pet lives. Every 7th day pays a +100 coin bonus. The seven dots in the side panel show your position inside the current week.
+- **Pets can die.** Health drops when hunger or hygiene stay too low (and much faster at 0 hunger). Below 35% you get warnings and the bar turns red; at 0 your pet passes away, the save is marked as dead, and you go back to the home screen to adopt a new one. Your longest streak is remembered. A pet cannot die while the game is closed.
+- **Food is not free.** A new pet starts with 10 foods in the pantry. Everything else is bought with coins in the kitchen (BUY tab). Coins come from the arcade (at least 5 per game) and the daily reward. If your pantry is empty and you cannot afford any food, a neighbour leaves an apple (at most once every 2 minutes).
+- Mochi-the-cat sprite animations (idle, walk, jump, sleep, happy). Accessories follow the head as it bobs.
+- Feeding: drag a snack onto the pet's mouth, or press Enter on a snack. The pet opens wide, chews in time with the chomp sounds, then smiles. There is exactly one mouth - it is part of the sprite, not an overlay.
 - Rooms: living room, kitchen, bedroom, bathroom (scrub with the sponge, then rinse), arcade, shop and inventory.
-- Stats, a seven-day journey (7-minute days, +200 coins and a fresh journey at the end), levels, coins, a daily reward and 10 awards.
-- 12 mini-games: Hoops, Catch, Breaker, Runner, Rhythm, Cooking, Fishing, Shooter, Flappy Pet, Whack-a-Mole, Memory Match and Pixel Pong.
-- Saves: a JSON file per browser-generated player id on the server, with a localStorage copy that keeps the game playable offline.
-- Canvases render at your screen's real resolution, so text and art stay sharp on phones.
+- 12 mini-games, 12 awards, a daily reward, levels and coins.
+- Saves: a JSON file per browser-generated player id on the server, with a localStorage copy that keeps the game playable offline. The home screen picks whichever copy is newer.
+- Canvases render at your screen's real resolution, so text and art stay sharp on phones. Installable as a PWA with an offline shell.
 
 ## Publish the game with Render
 
@@ -56,6 +59,8 @@ The PWA manifest provides the app name/icons and standalone display mode. The se
 - Test on a real Android/iPhone, not only desktop responsive mode.
 - Confirm food can be dragged from the tray to Mochi's mouth.
 - Confirm the correct food appears in the eating animation.
+- Start a NEW GAME, give the pet a name, feed it, buy food, and check the pantry number in the header changes.
+- Check LOAD GAME continues the same pet after closing the browser.
 - Test all mini-games with touch (Rhythm should flash the pattern before you repeat it).
 - Test portrait and landscape orientation.
 - Confirm saving after refresh and after reopening the installed app.
